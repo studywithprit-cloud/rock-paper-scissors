@@ -146,12 +146,12 @@
       </select>
       <button id="resetBtn">Reset Game</button>
     </div>
-    <small id="bestOfDesc" style="display:block; margin-top:5px; color:#888;">Set the number of rounds to play.</small>
+    <small id="bestOfDesc" style="display:block; margin-top:5px; color:#888;">Draws are replayed. First to a majority wins.</small>
 
     <div class="result" aria-live="polite" aria-atomic="true">
       <p id="user-choice">Your Choice: -</p>
       <p id="computer-choice">Computer's Choice: -</p>
-      <h2 id="winner">Result: -</h2>
+      <h2 id="winner" aria-live="polite">Result: -</h2>
     </div>
 
     <div class="scoreboard" aria-label="Scoreboard">
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function checkGameOver() {
     const majority = Math.floor(maxRounds / 2) + 1;
-    if (userScore >= majority || computerScore >= majority || roundNumber >= maxRounds) {
+    if (userScore >= majority || computerScore >= majority) {
       gameOver = true;
       buttons.forEach(btn => btn.disabled = true);
       roundsSelect.disabled = false;
@@ -222,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const entry = document.createElement('p');
     entry.textContent = `Round ${round}: You chose ${capitalize(user)}, Computer chose ${capitalize(computer)} — ${result}`;
     historyEl.prepend(entry);
+    if (historyEl.children.length > 50) historyEl.lastElementChild.remove();
   }
 
   function playRound(userChoice) {
@@ -276,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     historyEl.innerHTML = '';
     roundsSelect.disabled = false;
     buttons.forEach(btn => btn.disabled = false);
-    roundsSelect.focus();
+    buttons[0].focus();
   });
 
   roundsSelect.addEventListener('change', () => {

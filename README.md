@@ -6,7 +6,7 @@ Play a multi-round match against random computer choices and review how each rou
 
 ## How it works
 
-The page records the player and computer choices, updates the score and checks whether a majority or the round limit has been reached.
+The page records the player and computer choices, updates the score and checks whether a player has reached a majority.
 
 ## Run locally
 
@@ -23,3 +23,7 @@ Play a full match. Compare the history with the score, including tied rounds, an
 ## Scope and limitations
 
 The computer selects moves locally. This is a single-player browser exercise.
+
+## Usage notes
+
+Draws count as attempts and leave both scores unchanged. In a best-of-three match the first player to win twice wins. The history shows the latest 50 attempts. Press R, P or S to play.
