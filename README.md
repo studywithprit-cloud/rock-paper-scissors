@@ -27,3 +27,7 @@ The computer selects moves locally. This is a single-player browser exercise.
 ## Usage notes
 
 Draws count as attempts and leave both scores unchanged. In a best-of-three match the first player to win twice wins. The history shows the latest 50 attempts. Press R, P or S to play.
+
+## Try the new behavior
+
+Choose a match length and follow the remaining wins for each player. Draws count as rounds but leave the targets unchanged. Reset starts a fresh match.

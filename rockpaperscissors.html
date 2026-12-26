@@ -151,6 +151,7 @@
     <div class="result" aria-live="polite" aria-atomic="true">
       <p id="user-choice">Your Choice: -</p>
       <p id="computer-choice">Computer's Choice: -</p>
+      <p id="target" role="status"></p>
       <h2 id="winner" aria-live="polite">Result: -</h2>
     </div>
 
@@ -195,7 +196,16 @@ document.addEventListener('DOMContentLoaded', () => {
     userScoreEl.textContent = userScore;
     computerScoreEl.textContent = computerScore;
     roundNumberEl.textContent = roundNumber;
+    const goal = Math.floor(maxRounds / 2) + 1;
+    const remaining = goal - userScore;
+    document.getElementById('target').textContent =
+      userScore === goal || computerScore === goal
+        ? 'Match complete in ' + roundNumber + ' rounds'
+        : 'First to ' + goal + ' wins. You need ' + remaining +
+          ' more. Computer needs ' + (goal - computerScore) + ' more.';
   }
+
+  updateScores();
 
   function checkGameOver() {
     const majority = Math.floor(maxRounds / 2) + 1;
